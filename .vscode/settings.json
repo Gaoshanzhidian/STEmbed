@@ -1,0 +1,18 @@
+{
+    "files.exclude": {
+        "**/*.rpyc": true,
+        "**/*.rpa": true,
+        "**/*.rpymc": true,
+        "**/cache/": true
+    },
+    "clangd.arguments": [
+        "--compile-commands-dir=f:\\computer_learning\\armkeil\\LED\\out\\LED\\STM32F103C8\\Release"
+    ],
+    "debug.hideSlowPreLaunchWarning": true,
+    "debug.showInStatusBar": "never",
+    "cmake.sourceDirectory": "F:/computer_learning/armkeil/LED/tmp/LED.Release+STM32F103C8",
+    "memory-inspector.addressPadding": "32bit",
+    "memory-inspector.groupings.groupsPerRow": "Autofit",
+    "memory-inspector.groupings.MAUsPerGroup": 4,
+    "memory-inspector.scrollingBehavior": "Auto-Append"
+}

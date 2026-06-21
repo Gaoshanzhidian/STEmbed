@@ -1,0 +1,5 @@
+CompileFlags:
+  CompilationDatabase: f:\computer_learning\armkeil\LED\out\LED\STM32F103C8\Release
+  Add:
+    - -include
+    - f:\computer_learning\armkeil\LED\out\LED\STM32F103C8\Release\compile_macros.h

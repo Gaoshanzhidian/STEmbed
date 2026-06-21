@@ -1,0 +1,17 @@
+build-idx:
+  generated-by: csolution version 2.14.1+p9-g859cb6c9
+  cdefault: ${CMSIS_COMPILER_ROOT}/cdefault.yml
+  csolution: LEDSolution.csolution.yml
+  cbuild-run: out/LEDSolution+STM32F103C8.cbuild-run.yml
+  tmpdir: tmp
+  cprojects:
+    - cproject: LED/LED.cproject.yml
+  cbuilds:
+    - cbuild: out/LED/STM32F103C8/Release/LED.Release+STM32F103C8.cbuild.yml
+      project: LED
+      configuration: .Release+STM32F103C8
+      messages:
+        info:
+          - LEDSolution.cbuild-pack.yml - file is already up-to-date
+          - LEDSolution+STM32F103C8.cbuild-run.yml - file is already up-to-date
+          - LED.Release+STM32F103C8.cbuild.yml - file is already up-to-date

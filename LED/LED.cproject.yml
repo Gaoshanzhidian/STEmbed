@@ -1,0 +1,51 @@
+# A project translates into one executable or library.
+project:
+
+  groups:
+    - group: Source Files
+      files:
+        - file: ./main.c
+        - file: usart.c
+        - file: interrupt.c
+        - file: gpio.c
+        - file: tim.c
+        - file: iic.c
+        - file: utils.c
+      groups:
+        - group: device
+          files:
+            - file: oled.c
+    - group: Header Files
+      files:
+        - file: main.h
+        - file: usart.h
+        - file: common.h
+        - file: gpio.h
+        - file: tim.h
+        - file: iic.h
+        - file: utils.h
+      groups:
+        - group: device
+          files:
+            - file: oled.h
+
+  # List components to use for your application.
+  # A software component is a re-usable unit that may be configurable.
+  components:
+    - component: ARM::CMSIS:CORE
+    - component: Device:Startup
+    - component: CMSIS Driver:GPIO:Custom
+    - component: Device:GPIO
+    - component: Device:StdPeriph Drivers:Framework
+    - component: Device:StdPeriph Drivers:GPIO
+    - component: Device:StdPeriph Drivers:RCC
+    - component: Device:StdPeriph Drivers:TIM
+    - component: Device:StdPeriph Drivers:EXTI
+    - component: Device:StdPeriph Drivers:USART
+
+  # List executable file formats to be generated.
+  output:
+    type:
+      - elf
+      - hex
+      - map
