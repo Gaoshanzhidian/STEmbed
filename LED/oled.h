@@ -4,6 +4,7 @@
 #include "common.h"
 #include "iic.h"
 #include <stdint.h>
+#include <stdio.h>
 
 #define OLED_ADDRESS 0x3c
 #define OLED_PAGES 8
@@ -12,6 +13,11 @@
 #define OLED_COLUMN_PER_PAGE 128
 #define OLED_BIT_PER_COLUMN 8
 #define OLED_GDDRAM (OLED_COLUMNS * OLED_ROWS)
+#define OLED_CHAR_HEIGHT 8
+#define OLED_CHAR_WIDTH 8
+#define OLED_LINES (OLED_ROWS / OLED_CHAR_HEIGHT)
+#define OLED_CHARS_PER_LINE (OLED_COLUMNS / OLED_CHAR_WIDTH)
+#define OLED_MAX_CHARS (OLED_LINES * OLED_CHARS_PER_LINE)
 
 #define OLED_DISPLAYSOURCE_RAM 0x00
 #define OLED_DISPLAYSOURCE_AllPIXEL 0x01
@@ -87,11 +93,26 @@
 #define OLED_cmd_Deactive_ScrollScreen 0x2e
 #define OLED_cmd_NOP 0xe3
 
-typedef uint8_t oled_gddram[OLED_PAGES-1][OLED_COLUMN_PER_PAGE-1];
-
+typedef uint8_t oled_gddram[OLED_PAGES][OLED_COLUMN_PER_PAGE];
+extern oled_gddram gddram;
 void oled_Init();
 void oled_Flush(oled_gddram data);
 void oled_Clear();
-void oled_ToggleDisplaySource(uint8_t source);
+void oled_Clean();
 void oled_Test();
+void oled_Display(const char* str);
+void oled_Draw_String(int start_line, const char* str);
+void oled_Draw_Line(int x1, int y1, int x2, int y2);
+void oled_Draw_Circle(int center_x, int center_y, int radius);
+void oled_Draw_Rectangle(int topleft_x, int topleft_y, int height, int width);
+void oled_Draw_Triangle(int x1, int y1, int x2, int y2, int x3, int y3);
+void oled_Draw_Ellipse(int center_x, int center_y, int rx, int ry);
+
+void oled_Draw_Filled_Circle(int center_x, int center_y, int radius);
+void oled_Draw_Filled_Rectangle(int topleft_x, int topleft_y, int height, int width);
+void oled_Draw_Filled_Triangle(int x1, int y1, int x2, int y2, int x3, int y3);
+void oled_Draw_Filled_Ellipse(int center_x, int center_y, int rx, int ry);
+void oled_Draw_Filled_Polygon(int points[][2], int num_points);
+void oled_Draw_Point(int x, int y);
+
 #endif
