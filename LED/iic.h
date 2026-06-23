@@ -2,6 +2,7 @@
 #define __IIC_H
 
 #include "common.h"
+#include "utils.h"
 #include <stdint.h>
 #define IIC_PORT GPIOA
 #define IIC_SCL_PORT GPIOA

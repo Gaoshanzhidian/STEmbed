@@ -7,4 +7,6 @@
 #include "tim.h"
 #include "iic.h"
 #include "utils.h"
+#include "oled.h"
+
 #endif

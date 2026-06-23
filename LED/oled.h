@@ -92,9 +92,7 @@
 #define OLED_cmd_Deactive_Screen 0xae
 #define OLED_cmd_Deactive_ScrollScreen 0x2e
 #define OLED_cmd_NOP 0xe3
-
 typedef uint8_t oled_gddram[OLED_PAGES][OLED_COLUMN_PER_PAGE];
-extern oled_gddram gddram;
 void oled_Init();
 void oled_Flush(oled_gddram data);
 void oled_Clear();
@@ -115,4 +113,5 @@ void oled_Draw_Filled_Ellipse(int center_x, int center_y, int rx, int ry);
 void oled_Draw_Filled_Polygon(int points[][2], int num_points);
 void oled_Draw_Point(int x, int y);
 
+void oled_SetIntervalBetweenFrame(int n_ms);
 #endif

@@ -1,13 +1,6 @@
 #include "iic.h"
 #include <stdint.h>
 
-void delay_nus(unsigned int n);
-void delay_nus(unsigned int n)
-{
-    unsigned int m = n * 72;
-    while (m--) {
-    }
-}
 
 /**
  * @param address 从机设备地址
@@ -409,7 +402,6 @@ uint8_t iic_Read(uint8_t address, uint8_t* data, int length)
     }
 
     uint8_t ACK = 1;
-    uint8_t res = 0x00;
     iic_Start();
     ACK = iic_Call(address, IIC_READ_MODE);
     if (ACK != 0) {

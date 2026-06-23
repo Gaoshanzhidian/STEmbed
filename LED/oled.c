@@ -1,11 +1,11 @@
 #include "oled.h"
 #include "iic.h"
-#include "utils.h"
 #include <stdint.h>
-#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
+extern int oled_frame_interval;
+int oled_frame_interval=1;
+extern oled_gddram gddram;
 uint8_t* __oled_map_str_to_display(char cha);
 uint8_t ascii_display[][8] = {
     {/*!*/ 0},
@@ -567,5 +567,9 @@ void oled_Draw_Filled_Ellipse(int center_x, int center_y, int rx, int ry)
             p2 += 2 * rx2 * y - 2 * ry2 * x + rx2;
         }
     }
+}
+
+void oled_SetIntervalBetweenFrame(int n_ms){
+    oled_frame_interval=n_ms/10;
 }
 uint8_t* __oled_map_str_to_display(const char cha) { return ascii_display[cha - 33]; }
